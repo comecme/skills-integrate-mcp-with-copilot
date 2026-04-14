@@ -16,7 +16,10 @@ body {
 }
 
 header {
-  text-align: center;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
   padding: 20px 0;
   margin-bottom: 30px;
   background-color: #1a237e;
@@ -24,8 +27,46 @@ header {
   border-radius: 5px;
 }
 
+.header-copy {
+  text-align: left;
+}
+
 header h1 {
   margin-bottom: 10px;
+}
+
+.account-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-button,
+.secondary-button,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.account-button {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.account-button:hover,
+.secondary-button:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.secondary-button {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.account-icon {
+  font-size: 18px;
 }
 
 main {
@@ -111,12 +152,12 @@ section h3 {
 }
 
 .delete-btn {
-  background: none;
-  border: none;
+  background-color: #ffebee;
+  border: 1px solid #ef9a9a;
   color: #c62828;
   cursor: pointer;
-  font-size: 14px;
-  padding: 2px 5px;
+  font-size: 13px;
+  padding: 4px 8px;
   transition: all 0.2s;
   border-radius: 3px;
 }
@@ -164,10 +205,28 @@ button:hover {
   background-color: #3949ab;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .message {
   margin-top: 20px;
   padding: 10px;
   border-radius: 4px;
+}
+
+.info-banner,
+.success-banner {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+
+.success-banner {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
 }
 
 .success {
@@ -192,9 +251,71 @@ button:hover {
   display: none;
 }
 
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(12, 18, 44, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.modal-copy {
+  margin-bottom: 16px;
+}
+
+.icon-button {
+  background-color: transparent;
+  color: #1a237e;
+  border: 1px solid #d0d5ee;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.icon-button:hover {
+  background-color: #eef2ff;
+}
+
 footer {
   text-align: center;
   margin-top: 30px;
   padding: 20px;
   color: #666;
+}
+
+@media (max-width: 767px) {
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-copy {
+    text-align: center;
+  }
+
+  .account-controls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 }
